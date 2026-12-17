@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="心心相印 HEART TO PRINT：線上製作節慶卡片，交給在地印刷店普雷印印出來。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 30C40 8 6 10 6 38c0 22 26 38 44 54 18-16 44-32 44-54 0-28-34-30-44-8z' fill='%23F43D2D'/%3E%3Cpath d='M50 30c10-22 44-20 44 8 0 22-26 38-44 54z' fill='%231957A7'/%3E%3C/svg%3E">
+<title>心心相印 HEART TO PRINT</title>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&family=Archivo+Black&family=LXGW+WenKai+TC&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--r:#F43D2D;--b:#1957A7;--k:#171B19;--c:#F5EAD0;--cd:#EADBB6;--w:#FFFCF4;--p:#F9C9BF;--l:#BFD3EE;--line:#d9c79c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--c);color:var(--k);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.r{font-family:Huninn,"Noto Sans TC",sans-serif;font-weight:400}
+.en{font-family:"Archivo Black",Impact,sans-serif;letter-spacing:.04em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.air{height:12px;background:repeating-linear-gradient(-45deg,var(--r) 0 14px,var(--w) 14px 22px,var(--b) 22px 36px,var(--w) 36px 44px)}
+
+/* top bar */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--w);border-bottom:2px solid var(--k)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--w);z-index:21}
+.bar{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--k)}
+.brand svg{width:44px;height:36px}
+.brand b{font-family:Huninn;font-weight:400;font-size:22px;line-height:1}
+.brand small{display:block;font-family:"Archivo Black";font-size:10px;letter-spacing:.12em;color:var(--b)}
+.bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--k);border-radius:99px;padding:6px 14px;background:var(--c);font-weight:500;white-space:nowrap}
+.pill.red{background:var(--r);color:#fff;border-color:var(--r)}
+a.pill{color:var(--k);text-decoration:none}a.pill[aria-current=page]{background:var(--k);color:var(--w)}.pill.shop{background:var(--b);color:#fff;border-color:var(--b)}
+
+/* intro */
+.intro{background:var(--b);color:var(--w)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(26px,4vw,48px)}
+.intro h1{font-size:clamp(32px,4.6vw,50px);line-height:1.1;margin:0 0 14px}
+.intro p{margin:0 0 18px;max-width:34em;opacity:.92}
+.flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.flow li{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);border-radius:99px;padding:4px 12px;font-size:14px}
+.logostamp{justify-self:center;width:min(300px,80%);aspect-ratio:1/1.02;background:var(--w);padding:22px;transform:rotate(3deg);filter:drop-shadow(8px 10px 0 rgba(0,0,0,.25))}
+.logostamp svg{width:100%;height:100%}
+
+/* stamp perforation */
+.perf{--h:5px;-webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle at var(--h) var(--h),#0000 var(--h),#000 calc(var(--h) + .5px)) calc(-1*var(--h)) calc(-1*var(--h))/calc(var(--h)*2.7) calc(var(--h)*2.7);mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle at var(--h) var(--h),#0000 var(--h),#000 calc(var(--h) + .5px)) calc(-1*var(--h)) calc(-1*var(--h))/calc(var(--h)*2.7) calc(var(--h)*2.7)}
+
+/* steps */
+.steps{display:flex;gap:8px;overflow-x:auto;padding:22px 2px 6px;scroll-snap-type:x mandatory}
+.steps button{flex:1 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 16px 8px 8px;border:2px solid var(--k);border-radius:14px;background:var(--w);text-align:left;font-weight:500}
+.steps button i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);font-family:"Archivo Black";font-size:14px}
+.steps button[aria-current=step]{background:var(--k);color:var(--w)}
+.steps button[aria-current=step] i{background:var(--r);color:#fff}
+.steps button.done i{background:var(--b);color:#fff}
+
+/* workspace */
+.work{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding-block:18px 48px;align-items:start}
+.stage{position:sticky;top:84px;background:var(--cd);border:2px solid var(--k);border-radius:20px;padding:16px}
+.stagebar{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.stagebar .r{font-size:18px;margin-right:auto}
+.seg{display:inline-flex;border:2px solid var(--k);border-radius:99px;overflow:hidden;background:var(--w)}
+.seg button{border:0;background:none;padding:6px 14px;min-height:40px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--k);color:var(--w)}
+.desk{display:grid;place-items:center;min-height:clamp(260px,32vw,440px);padding:clamp(12px,3vw,30px);border-radius:12px;background:radial-gradient(circle at 30% 20%,#f8efd9,#e4d2a6)}
+.stagenote{font-size:13px;color:#5c5240;margin:12px 2px 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+
+/* card */
+.card{position:relative;container-type:inline-size;overflow:hidden;border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.08),10px 14px 0 rgba(23,27,25,.18);touch-action:none;user-select:none;-webkit-user-select:none}
+.card.landscape{aspect-ratio:3/2;width:100%}
+.card.square{aspect-ratio:1;width:min(100%,430px)}
+.card.portrait{aspect-ratio:2/3;width:min(100%,330px)}
+.card .art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card .it{position:absolute;transform:translate(-50%,-50%) rotate(var(--rot,0deg));cursor:grab;text-align:center;line-height:1.35}
+.card .it.sel{outline:2px dashed currentColor;outline-offset:4px}
+.card .t-title{font-size:calc(var(--s,1)*9.5cqw);line-height:1.1;white-space:nowrap}
+.card .t-msg{font-size:calc(var(--s,1)*3.7cqw);width:74cqw;white-space:pre-wrap;text-wrap:balance}
+.card .t-sign{font-size:calc(var(--s,1)*3.3cqw);white-space:nowrap}
+.card .stk{width:calc(var(--s,1)*15cqw)}
+.card .stk svg{width:100%;height:auto;display:block}
+.card .ph{width:calc(var(--s,1)*30cqw);background:var(--w);padding:2.2cqw;box-shadow:1cqw 1.2cqw 0 rgba(0,0,0,.18)}
+.card .ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.f-round{font-family:Huninn,sans-serif}.f-hand{font-family:"LXGW WenKai TC",cursive}.f-serif{font-family:"Noto Serif TC",serif;font-weight:600}
+.fx-gold .t-title{background:linear-gradient(100deg,#8a6a1f,#f6dc8c 38%,#b48526 58%,#f8e7ad 78%,#9b7524);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.fx-gloss .t-title{text-shadow:0 .05em 0 rgba(255,255,255,.55),0 0 .35em rgba(255,255,255,.45)}
+.paper{position:absolute;inset:0;pointer-events:none}
+.pp-art{background-image:var(--noise);opacity:.33;mix-blend-mode:multiply}
+.pp-kraft{background:var(--noise),#b5844d;opacity:.42;mix-blend-mode:multiply}
+.pp-pearl{background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.55) 42%,rgba(214,230,255,.35) 50%,transparent 64%),var(--noise);opacity:.75;mix-blend-mode:screen}
+.back{background:var(--w)}
+
+/* panel */
+.panel{background:var(--w);border:2px solid var(--k);border-radius:20px;padding:clamp(18px,2.6vw,28px)}
+.panel h2{font-size:clamp(26px,2.6vw,32px);line-height:1.15;margin:0 0 4px}
+.lead{margin:0 0 18px;color:#4a4436}
+.panel h3{font-size:18px;margin:22px 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:2px solid var(--k);border-radius:99px;background:var(--w);padding:6px 14px;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:500}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tpl{border:2px solid transparent;background:none;padding:6px;border-radius:12px;text-align:left}
+.tpl[aria-pressed=true]{border-color:var(--k);background:var(--c)}
+.tpl .card{width:100%;box-shadow:4px 5px 0 rgba(23,27,25,.18);pointer-events:none}
+.tpl span{display:block;font-weight:500;margin-top:8px;font-size:15px}
+.tpl small{display:inline-block;font-size:12px;border:1.5px solid var(--b);color:var(--b);border-radius:99px;padding:0 8px;margin-top:4px}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--c);border-radius:12px;padding:12px 14px;margin-top:18px;font-size:14px;color:#4a4436}
+.note svg{flex:none;width:34px;height:34px}
+label.f{display:block;font-weight:500;font-size:14px;margin:12px 0 6px}
+input[type=text],textarea,select{width:100%;border:2px solid var(--k);border-radius:10px;padding:10px 12px;font-size:16px;background:#fff}
+textarea{min-height:88px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--w);box-shadow:0 0 0 2px var(--k)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--k),0 0 0 5px var(--r)}
+.chip{border:2px solid var(--k);border-radius:10px;background:var(--w);padding:8px 14px;min-height:44px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--k);color:var(--w)}
+.btn{border:2px solid var(--k);border-radius:12px;background:var(--w);padding:10px 18px;min-height:48px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--r);border-color:var(--k);color:#fff}
+.btn.blue{background:var(--b);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stks{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.stks button{aspect-ratio:1;border:2px solid var(--k);border-radius:12px;background:var(--c);padding:8px}
+.stks svg{width:100%;height:100%}
+.selbox{border:2px dashed var(--b);border-radius:12px;padding:12px 14px;margin-top:14px;background:#f2f6fc}
+.selbox .row label{font-size:14px;font-weight:500;width:3em}
+input[type=range]{flex:1;accent-color:var(--r);min-height:36px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{border:2px solid var(--k);border-radius:14px;background:var(--w);padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:44px}
+.opt b{font-weight:700}
+.opt small{color:#5c5240;font-size:13px}
+.opt em{font-style:normal;color:var(--r);font-weight:700;font-size:14px}
+.opt[aria-pressed=true]{background:var(--c);box-shadow:inset 0 0 0 2px var(--k),4px 4px 0 var(--k)}
+.tex{height:46px;border-radius:8px;border:1.5px solid rgba(0,0,0,.2);margin-bottom:6px;position:relative;overflow:hidden;background:#fbf8f0}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--k);border-radius:12px;overflow:hidden}
+.qty button{width:48px;height:48px;border:0;background:var(--c);font-size:22px}
+.qty output{width:56px;text-align:center;font-weight:700;font-size:18px}
+.sum{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.sum .tot{font-size:22px;font-weight:700;border-top:2px solid var(--k);margin-top:8px;padding-top:10px}
+.sum .tot span:last-child{color:var(--r)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ways .opt svg{width:42px;height:42px;margin-bottom:4px}
+.rules{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.rules li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-family:"Archivo Black";font-size:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+.chk input{width:22px;height:22px;accent-color:var(--r);flex:none;margin-top:2px}
+.err{color:var(--r);font-size:14px;font-weight:500;margin:10px 0 0}
+.navs{display:flex;justify-content:space-between;gap:10px;margin-top:24px;border-top:2px solid var(--k);padding-top:16px;flex-wrap:wrap}
+.pays{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.ok{text-align:center}
+.okstamp{display:inline-block;transform:rotate(-6deg);border:4px solid var(--r);color:var(--r);border-radius:10px;padding:6px 18px;font-family:"Archivo Black";font-size:28px;letter-spacing:.1em;margin:6px 0 14px}
+.ticket{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;text-align:left;background:var(--c);border-radius:14px;padding:14px;margin:14px 0}
+.ticket svg{width:110px;height:110px;background:#fff;padding:6px;border-radius:6px}
+.ticket b{font-family:"Archivo Black";font-size:20px;letter-spacing:.06em}
+.tl{list-style:none;padding:0;margin:14px 0;text-align:left;display:grid;gap:0}
+.tl li{display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;position:relative}
+.tl li::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl i{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--k);background:var(--w);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;z-index:1}
+.tl li.on i{background:var(--b);border-color:var(--b);color:#fff}
+.tl small{display:block;color:#5c5240;font-size:13px}
+.view{padding-block:28px 56px}
+.view h1{font-size:clamp(32px,4vw,46px);line-height:1.1;margin:0 0 6px}
+.olist{display:grid;gap:16px;margin-top:20px}
+.ord{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;background:var(--w);border:2px solid var(--k);border-radius:18px;padding:18px}
+.ord .thumbs{display:grid;gap:10px;align-content:start}
+.ord .thumbs .card{box-shadow:4px 5px 0 rgba(23,27,25,.18);pointer-events:none;width:100%}
+.ord .thumbs .card.square{width:80%}.ord .thumbs .card.portrait{width:62%}
+.ohead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.ohead b{font-family:"Archivo Black";font-size:18px;letter-spacing:.04em}
+.ohead span{color:#5c5240;font-size:14px}
+.badge2{display:inline-block;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700;background:var(--c);border:2px solid var(--k)}
+.badge2.new{background:var(--r);border-color:var(--r);color:#fff}.badge2.rejected{background:#555;border-color:#555;color:#fff}.badge2.done{background:var(--b);border-color:var(--b);color:#fff}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;margin:12px 0}
+.kv dt{color:#5c5240}.kv dd{margin:0;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stats div{background:var(--w);border:2px solid var(--k);border-radius:16px;padding:14px 16px}
+.stats b{display:block;font-family:"Archivo Black";font-size:38px;line-height:1.1;color:var(--r)}
+.stats span{font-size:14px;color:#5c5240}
+.batch{background:var(--b);color:#fff;border-radius:18px;padding:18px 20px;display:grid;gap:12px}
+.batch h2{margin:0;font-size:24px}
+.batch ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.batch li{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:10px;padding:6px 12px}
+.batch .btn{justify-self:start;color:var(--k)}
+.empty{background:var(--w);border:2px dashed var(--k);border-radius:18px;padding:36px 20px;text-align:center}
+.msgline{margin:14px 0 0;font-size:14px;color:#5c5240}
+@media(max-width:640px){.ord{grid-template-columns:minmax(0,1fr)}.ord .thumbs{grid-template-columns:1fr 1fr}.ord .thumbs .card.square,.ord .thumbs .card.portrait{width:100%}}
+footer{background:var(--k);color:#e9e2cf;font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;padding-block:22px}
+@media(max-width:860px){
+ .work{grid-template-columns:minmax(0,1fr)}
+ .stage{position:relative;top:0}
+ .intro .wrap{grid-template-columns:minmax(0,1fr)}
+ .logostamp{display:none}
+ #navMake{display:none}
+ .pill{padding:5px 10px;font-size:14px}
+}
+@media(max-width:860px) and (min-height:620px){
+ .stage{position:sticky;top:66px;z-index:5;padding:10px;box-shadow:0 8px 16px -8px rgba(0,0,0,.35)}
+ .stagebar{margin-bottom:8px}.stagebar .r{font-size:15px}.seg button{min-height:36px;padding:4px 12px}
+ .desk{min-height:0;padding:10px}
+ .desk .card{max-height:30vh;width:auto;max-width:100%}
+ .desk .card.landscape{height:min(30vh,calc((100vw - 72px)*2/3))}
+ .desk .card.square{height:min(30vh,calc(100vw - 72px))}
+ .desk .card.portrait{height:30vh}
+ .stagenote{display:none}
+}
+@media(max-width:480px){.brand small{display:none}.steps button span{display:none}.steps button{padding:8px;flex:1 0 52px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<script>
+/* 獨立版：訂單儲存在此瀏覽器（localStorage） */
+(()=>{const KEY='h2p-orders',subs=[];
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return{}}};
+ let store=load();
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(_){throw{code:'quota_exceeded',message:'storage full'}}};
+ const copy=v=>JSON.parse(JSON.stringify(v));
+ const merge=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object')merge(a[k],b[k]);else a[k]=b[k]}return a};
+ const fire=()=>subs.forEach(f=>f());
+ addEventListener('storage',e=>{if(e.key===KEY){store=load();fire()}});
+ const snap=p=>({exists:!!store[p],data:()=>copy(store[p]),metadata:{fromCache:false}});
+ const db={
+  doc:p=>({get:async()=>snap(p),
+   set:async d=>{store[p]=copy(d);save();fire()},
+   update:async d=>{if(!store[p])throw{code:'invalid_argument',message:'missing'};merge(store[p],copy(d));save();fire()},
+   onSnapshot:n=>{const f=()=>n(snap(p));subs.push(f);setTimeout(f,0);return()=>{}}}),
+  collection:c=>({onSnapshot:n=>{const f=()=>n({metadata:{fromCache:false},docs:Object.keys(store).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.split('/')[1],data:()=>copy(store[k])}))});subs.push(f);setTimeout(f,0);return()=>{}}})
+ };
+ window.__h2pClear=()=>{store={};try{localStorage.removeItem(KEY)}catch(_){}fire()};
+ const user={id:async()=>'local',canEdit:async()=>true};
+ window.claude={use:async n=>n==='db'?db:n==='user'?user:null};
+})();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="hr" fill="#F43D2D" fill-rule="evenodd" d="M131.11,187.54 C94.53,160.05 81.60,149.57 73.55,140.89 C57.81,123.89 50.00,104.79 50.00,83.29 C50.00,69.95 52.05,60.84 57.67,49.12 C66.35,31.03 83.55,17.48 103.00,13.39 C121.50,9.50 141.94,15.90 155.73,29.92 C161.41,35.69 167.78,47.15 170.78,57.00 C174.35,68.74 174.42,71.00 171.42,79.44 L168.71,87.10 164.03,74.28 C157.90,57.49 150.61,42.72 146.10,37.98 C141.40,33.04 136.51,32.00 129.52,34.46 C124.04,36.38 90.43,51.22 80.00,56.32 C75.13,58.70 73.25,60.21 72.52,62.35 C71.19,66.22 73.30,67.81 85.17,71.94 C121.70,84.63 160.80,99.53 162.92,101.56 L165.33,103.88 165.24,141.69 C165.07,212.32 165.13,209.74 163.59,210.33 C162.75,210.65 149.56,201.40 131.11,187.54 Z M145.80,146.80 C147.570,145.03 147.26,140.53 145.25,138.81 C144.29,137.99 131.25,132.91 116.27,127.53 C89.84,118.03 88.97,117.79 86.52,119.39 C83.77,121.19 83.22,124.61 85.25,127.24 C85.94,128.13 94.83,131.84 105.00,135.49 C115.17,139.13 126.88,143.41 131.00,145.00 C139.11,148.11 143.91,148.69 145.80,146.80 Z M146.43,124.43 C148.51,122.35 148.42,118.68 146.25,116.78 C145.29,115.95 140.00,113.66 134.50,111.71 C129.00,109.76 117.08,105.43 108.00,102.08 C98.92,98.74 90.64,96.01 89.58,96.01 C84.84,95.99 82.29,102.16 85.75,105.26 C87.13,106.49 111.35,115.64 137.50,124.79 C141.87,126.32 144.65,126.21 146.43,124.43 Z"/>
+  <path id="hb" fill="#1957A7" fill-rule="evenodd" d="M173.00,156.95 L173.00,103.91 175.25,101.69 C176.49,100.47 184.47,96.60 193.00,93.10 C201.53,89.59 212.55,85.04 217.50,82.98 C222.45,80.92 234.08,76.19 243.34,72.45 C260.79,65.43 262.67,64.05 261.01,59.51 C259.81,56.23 206.15,33.00 199.81,33.00 C192.31,33.01 187.94,38.63 178.93,59.90 L174.53,70.30 173.68,66.40 C173.22,64.25 171.94,59.70 170.85,56.29 L168.86,50.08 171.87,43.79 C184.10,18.28 210.79,6.86 236.93,15.96 C253.35,21.68 265.76,32.70 273.59,48.50 C283.93,69.38 283.60,91.83 272.64,114.50 C264.10,132.14 253.72,143.17 213.00,177.85 C198.43,190.26 184.05,202.57 181.05,205.21 C178.05,207.84 175.02,210.00 174.30,210.00 C173.25,210.00 173.00,199.82 173.00,156.95 Z M206.48,143.60 C211.99,141.18 223.70,136.18 232.50,132.50 C241.30,128.81 249.06,125.08 249.75,124.21 C251.73,121.69 251.23,118.20 248.64,116.50 C245.83,114.66 248.11,113.91 219.26,126.14 C206.47,131.56 195.59,136.00 195.08,136.00 C193.17,136.00 189.96,141.29 190.58,143.41 C191.25,145.65 193.72,148.00 195.43,148.00 C196.00,148.00 200.98,146.02 206.48,143.60 Z M216.12,117.44 C227.33,112.72 239.34,107.72 242.81,106.30 C250.33,103.25 252.95,100.14 251.02,96.54 C249.15,93.05 246.34,92.80 239.56,95.53 C219.73,103.50 193.56,114.930 191.92,116.34 C189.33,118.56 189.48,122.52 192.22,124.44 C193.44,125.30 194.74,126.00 195.09,126.00 C195.45,126.00 204.91,122.15 216.12,117.44 Z"/>
+  <g id="logo-heart"><use href="#hr"/><use href="#hb"/></g>
+ </defs>
+</svg>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="心心相印 首頁">
+   <svg viewBox="45 5 245 212" aria-hidden="true"><use href="#logo-heart"/></svg>
+   <span><b>心心相印</b><small>HEART TO PRINT</small></span>
+  </a>
+  <nav>
+   <a class="pill" href="#" id="navMake">製作卡片</a>
+   <a class="pill" href="#orders" id="navOrders">我的訂單</a>
+   <a class="pill shop" href="#store" id="navStore" hidden>店家後台</a>
+   <span class="pill red" id="topPrice">小計 NT$0</span>
+  </nav>
+ </div>
+</header>
+
+<section class="intro" id="top">
+ <div class="wrap">
+  <div>
+   <h1>在線上做一張卡片，<br>交給在地印刷店印出來</h1>
+   <p>選一款節慶模板，放上照片和想說的話，挑好紙材後付款。普雷印集中印製，你可以到店自取、寄給指定的人，或參加心意交換。</p>
+   <ul class="flow"><li>選模板</li><li>編輯內容</li><li>紙材預覽</li><li>取件寄送</li><li>確認付款</li></ul>
+   <a class="btn pri" href="#app" style="margin-top:20px;text-decoration:none;color:#fff">開始製作卡片 →</a>
+  </div>
+  <div class="logostamp perf" aria-hidden="true">
+   <svg viewBox="0 0 337 342"><use href="#logo-heart"/>
+    <text x="168" y="290" text-anchor="middle" font-family="Huninn" font-size="62" fill="#1957A7">心心<tspan fill="#F43D2D">相印</tspan></text>
+    <text x="168" y="330" text-anchor="middle" font-family="Archivo Black" font-size="20" letter-spacing="5" fill="#171B19">HEART TO PRINT</text>
+   </svg>
+  </div>
+ </div>
+</section>
+<div class="air"></div>
+
+<main class="wrap" id="app">
+ <div class="steps" id="steps" role="list"></div>
+ <div class="work">
+  <section class="stage" aria-label="卡片預覽">
+   <div class="stagebar">
+    <span class="r" id="stageTitle">卡片預覽</span>
+    <div class="seg" role="group" aria-label="預覽面">
+     <button id="sFront" aria-pressed="true">正面</button><button id="sBack" aria-pressed="false">背面</button>
+    </div>
+   </div>
+   <div class="desk" id="desk"></div>
+   <div class="stagenote"><span id="specLine"></span><span>拖曳卡片上的文字、照片或貼紙可調整位置</span></div>
+  </section>
+  <section class="panel" id="panel" aria-live="polite"></section>
+ </div>
+</main>
+<section class="wrap view" id="vOrders" hidden></section>
+<section class="wrap view" id="vStore" hidden></section>
+
+<div class="air"></div>
+<footer><div class="wrap"><span>合作印製：普雷印圖文輸出｜新竹市東區食品路 530 號</span><span>© 2026 心心相印 HEART TO PRINT</span></div></footer>
+
+<script>
+{
+const R='#F43D2D',B='#1957A7',K='#171B19',C='#F5EAD0',W='#FFFCF4',P='#F9C9BF',L='#BFD3EE',Y='#F2B33D';
+document.documentElement.style.setProperty('--noise',`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`);
+
+/* ---------- drawing helpers ---------- */
+const rnd=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>7)>>>0)%10000)/10000);
+const star=(x,y,r,f)=>{let p=[];for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,q=i%2?r*.45:r;p.push((x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1))}return`<polygon points="${p.join(' ')}" fill="${f}"/>`};
+const heart=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-4C-4-14-20-13-20 0c0 10 12 17 20 24 8-7 20-14 20-24 0-13-16-14-20-4z" fill="${f}"/>`;
+const tree=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-5" y="-12" width="10" height="14" fill="${K}"/><path d="M0-78 20-46H11L28-18H14L34 0H-34L-14-18H-28L-11-46H-20Z" fill="${f}"/><path d="M0-78 20-46H11L28-18H14L34 0H0Z" fill="#000" opacity=".12"/></g>`;
+const gift=(x,y,s,box,rib)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-32" y="-46" width="64" height="46" fill="${box}"/><rect x="-36" y="-58" width="72" height="14" fill="${box}"/><rect x="-36" y="-46" width="72" height="5" fill="#000" opacity=".15"/><rect x="-5" y="-58" width="10" height="58" fill="${rib}"/><ellipse cx="-12" cy="-64" rx="13" ry="7" fill="${rib}" transform="rotate(-20 -12 -64)"/><ellipse cx="12" cy="-64" rx="13" ry="7" fill="${rib}" transform="rotate(20 12 -64)"/></g>`;
+const burst=(x,y,r,c)=>{let s='';for(let i=0;i<14;i++){const a=Math.PI*2*i/14;s+=`<line x1="${(x+Math.cos(a)*r*.35).toFixed(1)}" y1="${(y+Math.sin(a)*r*.35).toFixed(1)}" x2="${(x+Math.cos(a)*r).toFixed(1)}" y2="${(y+Math.sin(a)*r).toFixed(1)}" stroke="${c}" stroke-width="${r*.09}" stroke-linecap="round"/><circle cx="${(x+Math.cos(a)*r*1.15).toFixed(1)}" cy="${(y+Math.sin(a)*r*1.15).toFixed(1)}" r="${r*.05}" fill="${c}"/>`}return s};
+const cap=(x,y,s,c,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M-22 4v14c0 6 44 6 44 0V4z" fill="${K}"/><path d="M0-14 44 2 0 18-44 2z" fill="${c}"/><path d="M0 2 30 8v18" stroke="${Y}" stroke-width="3" fill="none"/><circle cx="30" cy="28" r="4" fill="${Y}"/></g>`;
+const flower=(x,y,s,pc,cc)=>{let p='';for(let i=0;i<6;i++){const a=Math.PI*2*i/6;p+=`<ellipse cx="${(Math.cos(a)*14).toFixed(1)}" cy="${(Math.sin(a)*14).toFixed(1)}" rx="11" ry="8" transform="rotate(${i*60} ${(Math.cos(a)*14).toFixed(1)} ${(Math.sin(a)*14).toFixed(1)})" fill="${pc}"/>`}return`<g transform="translate(${x} ${y}) scale(${s})">${p}<circle r="9" fill="${cc}"/></g>`};
+const balloon=(x,y,s,c,len)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 34q-8 ${len*.3} 4 ${len*.6}t-4 ${len*.4}" stroke="${K}" stroke-width="2" fill="none"/><ellipse cy="0" rx="26" ry="32" fill="${c}"/><ellipse cx="-9" cy="-12" rx="6" ry="10" fill="#fff" opacity=".35"/><path d="M-5 33h10l-5-6z" fill="${c}"/></g>`;
+const bird=(x,y,s,c,w)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-40 6C-26-24 18-26 34-8l18-6-10 14C30 22-14 30-40 6Z" fill="${c}"/><path d="M-30 4C-24-30 4-42 14-36 6-22 0-6-12 8Z" fill="${w}"/><circle cx="26" cy="-6" r="3" fill="${w}"/><path d="M-40 6-58 -6-50 14Z" fill="${c}"/></g>`;
+const envelope=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-60" y="-38" width="120" height="76" rx="3" fill="${W}" stroke="${K}" stroke-width="3"/><path d="M-60-38 0 8 60-38" fill="none" stroke="${K}" stroke-width="3"/><path d="M-60 38-14-2M60 38 14-2" stroke="${K}" stroke-width="3"/>${heart(0,4,.75,R)}</g>`;
+const sun=(x,y,r,c)=>{let s='';for(let i=0;i<12;i++){s+=`<path d="M${-r*.16} ${-r*1.15}L0 ${-r*1.6}L${r*.16} ${-r*1.15}Z" transform="translate(${x} ${y}) rotate(${i*30})" fill="${c}"/>`}return s+`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`};
+const cake=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="2" rx="70" ry="8" fill="${K}" opacity=".18"/><rect x="-60" y="-50" width="120" height="50" fill="${B}"/><rect x="-46" y="-86" width="92" height="38" fill="${R}"/><path d="M-60-50h120v8c-10 10-20-4-30 6s-20-6-30 4-20-6-30 4-20-6-30-4z" fill="${W}"/><path d="M-46-86h92v6c-10 8-18-4-26 4s-16-4-24 4-16-4-24 2-14-2-18-2z" fill="${W}"/>${[-24,0,24].map(c=>`<rect x="${c-3}" y="-112" width="6" height="26" fill="${L}"/><path d="M${c}-126c6 6 5 12 0 13-5-1-6-7 0-13z" fill="${Y}"/>`).join('')}</g>`;
+const confetti=(W1,H1,n,cols,seed)=>{const r=rnd(seed);let s='';for(let i=0;i<n;i++){const x=r()*W1,y=r()*H1,c=cols[i%cols.length],a=r()*180;s+=i%3?`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="8" height="4" fill="${c}" transform="rotate(${a.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`:`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3" fill="${c}"/>`}return s};
+const snow=(W1,H1,n,c,seed)=>{const r=rnd(seed);let s='';for(let i=0;i<n;i++)s+=`<circle cx="${(r()*W1).toFixed(0)}" cy="${(r()*H1).toFixed(0)}" r="${(1.5+r()*3).toFixed(1)}" fill="${c}"/>`;return s};
+const airframe=(W1,H1,uid)=>`<defs><pattern id="am${uid}" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="34" fill="${R}"/><rect x="17" width="11" height="34" fill="${B}"/></pattern></defs><path fill-rule="evenodd" fill="url(#am${uid})" d="M0 0H${W1}V${H1}H0Z M14 14V${H1-14}H${W1-14}V14Z"/>`;
+let uidN=0;
+
+/* ---------- templates: art(W,H) ---------- */
+const TH=[
+ {id:'xmas',name:'聖誕／新年',icon:w=>star(12,12,11,R),text:{title:'聖誕快樂',msg:'願這個冬天，你的每一天都被溫柔地照亮。',sign:'— 想念你的我'}},
+ {id:'grad',name:'畢業／感謝',icon:w=>cap(12,12,.36,B,-10),text:{title:'謝謝你',msg:'謝謝這段日子的陪伴與照顧，下一站也一起加油！',sign:'— 畢業生 敬上'}},
+ {id:'bday',name:'生日／問候',icon:w=>balloon(12,10,.3,R,10),text:{title:'生日快樂',msg:'又長大一歲了！願你新的一年平安、快樂、心想事成。',sign:'— 你的好朋友'}},
+ {id:'love',name:'情人節／告白',icon:w=>heart(12,10,.5,R),text:{title:'喜歡你',msg:'想把說不出口的話，好好地印在紙上交給你。',sign:'— 偷偷喜歡你的人'}}
+];
+const T=[
+ {id:'t1',th:'xmas',name:'雪夜小鎮',tag:'節慶限定',bg:B,ink:W,pos:[22,38,52],art:(w,h)=>snow(w,h,46,W,7)+star(w*.82,h*.16,h*.07,Y)+`<rect y="${h-h*.1}" width="${w}" height="${h*.1}" fill="${W}"/>`+[.08,.2,.33,.5,.66,.8,.93].map((p,i)=>tree(w*p,h-h*.09,h/300*(i%2?.85:1.1),[W,R,L][i%3])).join('')},
+ {id:'t2',th:'xmas',name:'紅色禮物',tag:'插畫家授權',bg:R,ink:W,pos:[20,36,50],art:(w,h)=>[...Array(9)].map((_,i)=>star(w*((i*37)%100)/100,h*((i*23)%45+5)/100,6+(i%3)*3,i%2?W:Y)).join('')+gift(w*.36,h-8,h/300*1.25,W,B)+gift(w*.6,h-8,h/300*1.6,B,W)+gift(w*.8,h-8,h/300*1,K,Y)},
+ {id:'t3',th:'xmas',name:'新年煙火',tag:'節慶限定',bg:K,ink:W,pos:[60,74,87],art:(w,h)=>burst(w*.22,h*.22,h*.15,R)+burst(w*.55,h*.15,h*.1,L)+burst(w*.82,h*.3,h*.17,Y)+burst(w*.4,h*.4,h*.07,W)+snow(w,h*.5,24,W,3)},
+ {id:'t4',th:'grad',name:'學士帽飛起來',tag:'校園合作',bg:C,ink:B,pos:[58,71,83],art:(w,h)=>airframe(w,h,++uidN)+confetti(w,h*.5,30,[R,B,Y],5)+cap(w*.25,h*.24,h/300*1.2,B,-18)+cap(w*.52,h*.16,h/300*1.5,R,8)+cap(w*.78,h*.3,h/300*1.1,K,22)},
+ {id:'t5',th:'grad',name:'花束謝謝',tag:'插畫家授權',bg:P,ink:K,pos:[18,32,46],art:(w,h)=>{const x=w*.5,y=h*.86,s=h/300;return `<g transform="translate(${x} ${y}) scale(${s})">${[[-30,-10],[0,-30],[30,-8],[-14,-46],[18,-52]].map(([a,b])=>`<path d="M0 30 ${a} ${b}" stroke="${B}" stroke-width="4"/>`).join('')}${flower(-30,-14,1.1,R,Y)}${flower(0,-34,1.2,B,W)}${flower(30,-12,1,W,R)}${flower(-14,-50,.8,Y,R)}${flower(18,-56,.9,R,W)}<path d="M-34 6 34 6 12 54-12 54Z" fill="${W}"/><path d="M-34 6 0 54 34 6" fill="none" stroke="${R}" stroke-width="3"/></g>`}},
+ {id:'t6',th:'grad',name:'今天好日子',tag:'一般款',bg:C,ink:K,pos:[50,62,73],art:(w,h)=>sun(w*.5,h*.2,h*.09,R)+`<path d="M0 ${h*.86}Q${w*.25} ${h*.7} ${w*.55} ${h*.84}T${w} ${h*.8}V${h}H0Z" fill="${L}"/><path d="M0 ${h*.92}Q${w*.35} ${h*.8} ${w*.7} ${h*.92}T${w} ${h*.9}V${h}H0Z" fill="${B}"/>`+bird(w*.8,h*.36,h/300*.45,K,C)},
+ {id:'t7',th:'bday',name:'草莓蛋糕',tag:'一般款',bg:C,ink:R,pos:[16,30,43],art:(w,h)=>confetti(w,h,40,[R,B,Y,L],11)+cake(w*.5,h*.97,h/300*.95)},
+ {id:'t8',th:'bday',name:'氣球派對',tag:'插畫家授權',bg:B,ink:W,pos:[62,75,87],art:(w,h)=>balloon(w*.18,h*.28,h/300*1.1,R,60)+balloon(w*.38,h*.16,h/300*.9,W,70)+balloon(w*.64,h*.22,h/300*1.2,Y,60)+balloon(w*.85,h*.14,h/300*.85,P,70)+confetti(w,h*.45,16,[W,Y],2)},
+ {id:'t9',th:'bday',name:'小鳥問候',tag:'日常款',bg:C,ink:B,pos:[60,73,85],art:(w,h)=>airframe(w,h,++uidN)+sun(w*.8,h*.24,h*.06,R)+bird(w*.38,h*.3,h/300*1.15,B,W)+`<g transform="translate(${w*.38+h*.26} ${h*.33}) rotate(-12)">${envelope(0,0,h/300*.42)}</g>`},
+ {id:'t10',th:'love',name:'雙心相印',tag:'節慶限定',bg:R,ink:W,pos:[64,77,88],art:(w,h)=>{const r=rnd(9);let s='';for(let i=0;i<22;i++)s+=heart((r()*w).toFixed(0),(r()*h*.5).toFixed(0),.25+r()*.25,i%2?P:W);return s+heart(w*.44,h*.24,h/300*2.1,W)+heart(w*.56,h*.28,h/300*2.1,B)}},
+ {id:'t11',th:'love',name:'航空情書',tag:'插畫家授權',bg:C,ink:R,pos:[63,75,86],art:(w,h)=>airframe(w,h,++uidN)+`<g transform="translate(${w*.5} ${h*.3}) rotate(-6)">${envelope(0,0,h/300*1.25)}</g>`+heart(w*.2,h*.2,h/300*.5,R)+heart(w*.82,h*.42,h/300*.4,B)},
+ {id:'t12',th:'love',name:'夜晚的花',tag:'一般款',bg:K,ink:W,pos:[20,34,47],art:(w,h)=>flower(w*.12,h*.92,h/300*1.6,R,Y)+flower(w*.3,h*.98,h/300*1.1,P,R)+flower(w*.88,h*.9,h/300*1.5,L,R)+flower(w*.7,h*1,h/300*1,R,W)+[...Array(8)].map((_,i)=>heart(w*(.1+i*.11),h*(.62+(i%3)*.05),.3,i%2?R:P)).join('')}
+];
+
+const STK=[
+ {id:'s1',svg:heart(30,26,1.15,R)},{id:'s2',svg:star(30,32,26,Y)},{id:'s3',svg:flower(30,30,1.1,B,W)},
+ {id:'s4',svg:`<g transform="translate(30 32)">${envelope(0,0,.42)}</g>`},{id:'s5',svg:bird(32,34,.55,B,W)},{id:'s6',svg:balloon(30,24,.6,R,20)},
+ {id:'s7',svg:tree(30,58,.62,B)},{id:'s8',svg:sun(30,30,12,R)},{id:'s9',svg:cap(30,26,.7,K,-8)},
+ {id:'s10',svg:`<g transform="translate(30 30)"><circle r="24" fill="none" stroke="${B}" stroke-width="3"/><circle r="18" fill="none" stroke="${B}" stroke-width="1.5"/><text y="-4" text-anchor="middle" font-family="Archivo Black" font-size="9" fill="${B}">HSINCHU</text><text y="9" text-anchor="middle" font-family="Archivo Black" font-size="8" fill="${B}">2026</text></g>`},
+ {id:'s11',svg:`<g transform="translate(30 30) rotate(-8)"><rect x="-26" y="-12" width="52" height="24" rx="3" fill="${R}"/><text y="5" text-anchor="middle" font-family="Archivo Black" font-size="11" fill="${W}">AIR MAIL</text></g>`},
+ {id:'s12',svg:gift(30,56,.5,R,B)}
+];
+const sticker=id=>`<svg viewBox="0 0 60 60" aria-hidden="true">${STK.find(s=>s.id===id).svg}</svg>`;
+
+const SIZES=[{id:'landscape',name:'明信片',d:'148 × 100 mm',p:45},{id:'square',name:'方形卡',d:'120 × 120 mm',p:55},{id:'portrait',name:'對折卡',d:'105 × 148 mm，附信封',p:70}];
+const PAPERS=[{id:'wood',name:'道林紙',d:'平滑、好寫字',p:0},{id:'art',name:'美術紙',d:'細緻紋理',p:10},{id:'kraft',name:'牛皮紙',d:'復古手感',p:10},{id:'pearl',name:'珠光紙',d:'微微閃光',p:15}];
+const FX=[{id:'none',name:'一般印刷',d:'全彩數位印刷',p:0},{id:'gold',name:'標題燙金',d:'金色箔面',p:20},{id:'gloss',name:'局部亮油',d:'標題亮面光澤',p:15}];
+const WAYS=[{id:'pickup',name:'到店自取',d:'普雷印門市取件',p:0},{id:'mail',name:'指定寄送',d:'印好後直接寄給對方',p:30},{id:'swap',name:'心意交換',d:'寄出一張，也收到一張',p:20}];
+const PAYS=[{id:'linepay',name:'LINE Pay'},{id:'card',name:'信用卡'},{id:'jko',name:'街口支付'},{id:'cvs',name:'超商代碼'}];
+const EVENTS=['清大社團聯合聖誕交換週（12/20–12/27）','畢業季感謝卡交換（5/20–6/10）','情人節匿名心意交換（2/7–2/14）'];
+const EVS=['社團聖誕交換週','畢業季感謝卡交換','情人節心意交換'];
+const STEPS=['選擇模板','編輯內容','紙材與預覽','取件與寄送','確認付款'];
+const FONTS=[['round','圓體'],['hand','手寫'],['serif','明體']];
+const INKS=[R,B,K,W,Y];
+
+/* ---------- state ---------- */
+const fresh=()=>({step:0,th:'xmas',tpl:'t1',text:{...TH[0].text},font:'round',ink:null,items:[],sel:null,size:'landscape',paper:'wood',fx:'none',qty:1,way:'pickup',pick:{d:0,t:1},mail:{name:'',addr:'',anon:false},swap:{ev:0,agree:false,mail:''},buyer:{name:'',phone:''},pay:'',side:'front',done:null,err:''});
+let S=window.claude?.hot?.data?.S||fresh();S.buyer=S.buyer||{name:'',phone:''};S.swap.mail=S.swap.mail||'';
+let nid=1;
+const tplOf=()=>T.find(t=>t.id===S.tpl);
+const textItems=()=>{const t=tplOf();return[{id:'title',type:'text',k:'title',x:50,y:t.pos[0]},{id:'msg',type:'text',k:'msg',x:50,y:t.pos[1]},{id:'sign',type:'text',k:'sign',x:50,y:t.pos[2]}]};
+if(!S.items.length)S.items=textItems();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+/* ---------- pricing ---------- */
+const price=()=>{const q=S.way==='swap'?1:S.qty,u=SIZES.find(x=>x.id===S.size).p+PAPERS.find(x=>x.id===S.paper).p+FX.find(x=>x.id===S.fx).p,sub=u*q,disc=q>=10?Math.round(sub*.1):0,ship=WAYS.find(x=>x.id===S.way).p;return{u,q,sub,disc,ship,tot:sub-disc+ship}};
+
+/* ---------- card render ---------- */
+const DIM={landscape:[450,300],square:[300,300],portrait:[300,450]};
+function cardHTML(o){
+ const t=T.find(x=>x.id===o.tpl),[w,h]=DIM[o.size],ink=o.ink||t.ink;
+ if(o.side==='back')return backHTML(o,t,w,h);
+ const items=o.items.map(it=>{
+  const sel=o.live&&S.sel===it.id?' sel':'',st=`left:${it.x}%;top:${it.y}%;--s:${it.s||1};--rot:${it.r||0}deg;color:${ink}`;
+  if(it.type==='text')return`<div class="it t-${it.k} f-${o.font}${sel}" data-id="${it.id}" style="${st}">${esc(o.text[it.k])}</div>`;
+  if(it.type==='stk')return`<div class="it stk${sel}" data-id="${it.id}" style="${st}">${sticker(it.ref)}</div>`;
+  return`<div class="it ph perf${sel}" data-id="${it.id}" style="${st};--h:1.1cqw"><img src="${/^data:image\//.test(it.src||'')?esc(it.src):''}" alt="上傳的照片"></div>`;
+ }).join('');
+ return`<div class="card ${o.size} fx-${o.fx}" style="background:${t.bg}"><svg class="art" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${t.art(w,h)}</svg>${items}<div class="paper pp-${o.paper}"></div></div>`;
+}
+function backHTML(o,t,w,h){
+ const to=o.way==='mail'?(o.mail.name||'收件人姓名'):o.way==='swap'?'心意交換・由平台轉寄':'到店自取';
+ const addr=o.way==='mail'?(o.mail.addr||'收件地址'):o.way==='swap'?EVS[o.swap.ev]:'普雷印・新竹市食品路 530 號';
+ const sw=Math.min(w,h)*.26;
+ return`<div class="card ${o.size} back"><svg class="art" viewBox="0 0 ${w} ${h}" aria-label="卡片背面">
+ ${airframe(w,h,'b'+(++uidN))}
+ <rect x="${w-sw-30}" y="30" width="${sw}" height="${sw*1.2}" fill="${t.bg}" stroke="${W}" stroke-width="6" stroke-dasharray="3 4"/>
+ <svg x="${w-sw-30}" y="30" width="${sw}" height="${sw*1.2}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">${t.art(w,h)}</svg>
+ <g transform="translate(${w-sw-44} ${30+sw*1.15})" fill="none" stroke="${K}" stroke-width="2" opacity=".75"><circle r="${sw*.38}"/><circle r="${sw*.28}"/>${[0,1,2,3,4].map(i=>`<path d="M${sw*.4} ${-12+i*6}h${sw*.7}"/>`).join('')}</g>
+ <text x="${w-sw-44}" y="${30+sw*1.12}" text-anchor="middle" font-family="Archivo Black" font-size="${sw*.1}" fill="${K}" opacity=".75">HSINCHU</text>
+ <text x="${w-sw-44}" y="${30+sw*1.24}" text-anchor="middle" font-family="Archivo Black" font-size="${sw*.09}" fill="${K}" opacity=".75">2026.12</text>
+ <rect x="34" y="34" width="${w*.34}" height="22" fill="${B}"/><text x="${34+w*.17}" y="50" text-anchor="middle" font-family="Archivo Black" font-size="13" fill="${W}" letter-spacing="2">${o.size==='portrait'?'CARD':'POST CARD'}</text>
+ <g transform="translate(34 ${h-72}) scale(.22)"><use href="#logo-heart"/></g>
+ <text x="96" y="${h-44}" font-family="Huninn" font-size="15" fill="${K}">心心相印</text>
+ <text x="96" y="${h-28}" font-family="Archivo Black" font-size="8" fill="${B}" letter-spacing="2">HEART TO PRINT × 普雷印</text>
+ <text x="${w*.46}" y="${h*.56}" font-family="Huninn" font-size="${Math.min(w,h)*.055}" fill="${K}">TO：${esc(to).slice(0,14)}</text>
+ <line x1="${w*.46}" y1="${h*.6}" x2="${w-34}" y2="${h*.6}" stroke="${B}" stroke-width="2"/>
+ <text x="${w*.46}" y="${h*.7}" font-family="Noto Sans TC" font-size="${Math.min(w,h)*.04}" fill="${K}">${esc(addr).slice(0,22)}</text>
+ <line x1="${w*.46}" y1="${h*.74}" x2="${w-34}" y2="${h*.74}" stroke="${B}" stroke-width="2"/>
+ <line x1="${w*.46}" y1="${h*.86}" x2="${w-34}" y2="${h*.86}" stroke="${B}" stroke-width="2"/>
+ ${o.way==='mail'&&o.mail.anon?`<text x="${w-34}" y="${h*.83}" text-anchor="end" font-family="Huninn" font-size="12" fill="${R}">匿名寄出</text>`:''}
+ </svg><div class="paper pp-${o.paper}"></div></div>`;
+}
+const snap=()=>({tpl:S.tpl,size:S.size,ink:S.ink,font:S.font,text:S.text,items:S.items,fx:S.fx,paper:S.paper,way:S.way,mail:S.mail,swap:S.swap,side:S.side,live:true});
+
+function drawCard(){
+ $('#desk').innerHTML=cardHTML(snap());
+ const t=tplOf(),s=SIZES.find(x=>x.id===S.size),pa=PAPERS.find(x=>x.id===S.paper),f=FX.find(x=>x.id===S.fx);
+ $('#specLine').textContent=`${t.name}・${s.name}・${pa.name}・${f.name}`;
+ $('#sFront').setAttribute('aria-pressed',S.side==='front');$('#sBack').setAttribute('aria-pressed',S.side==='back');
+ $('#topPrice').textContent=`小計 NT$${price().tot}`;
+}
+
+/* ---------- drag ---------- */
+let drag=null;
+$('#desk').addEventListener('pointerdown',e=>{
+ const el=e.target.closest('.it');const card=e.target.closest('.card');
+ if(!card||S.side!=='front'||S.done)return;
+ if(!el){if(S.sel){S.sel=null;render()}return}
+ const it=S.items.find(i=>i.id===el.dataset.id);if(!it)return;
+ e.preventDefault();const r=card.getBoundingClientRect();
+ drag={it,el,r,sx:e.clientX,sy:e.clientY,ox:it.x,oy:it.y,moved:false};
+ el.setPointerCapture(e.pointerId);
+ if(S.sel!==it.id){S.sel=it.id;card.querySelectorAll('.sel').forEach(n=>n.classList.remove('sel'));el.classList.add('sel')}
+});
+$('#desk').addEventListener('pointermove',e=>{
+ if(!drag)return;const dx=(e.clientX-drag.sx)/drag.r.width*100,dy=(e.clientY-drag.sy)/drag.r.height*100;
+ if(Math.abs(dx)+Math.abs(dy)>.5)drag.moved=true;
+ drag.it.x=Math.max(2,Math.min(98,drag.ox+dx));drag.it.y=Math.max(2,Math.min(98,drag.oy+dy));
+ drag.el.style.left=drag.it.x+'%';drag.el.style.top=drag.it.y+'%';
+});
+const endDrag=()=>{if(!drag)return;drag=null;render()};
+$('#desk').addEventListener('pointerup',endDrag);$('#desk').addEventListener('pointercancel',endDrag);
+
+/* ---------- panels ---------- */
+const P_=[];
+const thIcon=th=>`<svg viewBox="0 0 24 24" aria-hidden="true">${TH.find(x=>x.id===th).icon()}</svg>`;
+P_[0]=()=>`<h2>選擇主題與模板</h2><p class="lead">每季推出節慶限定主題，插畫由在地插畫家授權提供。</p>
+ <div class="tabs" role="group" aria-label="卡片主題">${TH.map(t=>`<button data-th="${t.id}" aria-pressed="${S.th===t.id}">${thIcon(t.id)}${t.name}</button>`).join('')}</div>
+ <div class="tpls">${T.filter(t=>t.th===S.th).map(t=>`<button class="tpl" data-tpl="${t.id}" aria-pressed="${S.tpl===t.id}">${cardHTML({tpl:t.id,size:'landscape',ink:null,font:'round',text:TH.find(x=>x.id===t.th).text,items:[{id:'a',type:'text',k:'title',x:50,y:t.pos[0]},{id:'b',type:'text',k:'msg',x:50,y:t.pos[1]}],fx:'none',paper:'wood',side:'front'})}<span>${t.name}</span><small>${t.tag}</small></button>`).join('')}</div>
+ <div class="note"><svg viewBox="0 0 60 60" aria-hidden="true">${STK[10].svg}</svg><span>切換主題時會帶入該節慶的預設文字；你已修改的文字會保留。標示「插畫家授權」的模板，每售出一張由平台分潤給插畫家。</span></div>`;
+P_[1]=()=>{const sel=S.items.find(i=>i.id===S.sel);const ph=S.items.find(i=>i.type==='photo');
+ return`<h2>編輯卡片內容</h2><p class="lead">修改文字、放上照片和插畫貼紙。點選卡片上的物件可以拖曳位置、調整大小。</p>
+ <h3>文字</h3>
+ <label class="f" for="iTitle">標題</label><input type="text" id="iTitle" maxlength="10" value="${esc(S.text.title)}">
+ <label class="f" for="iMsg">想說的話（最多 60 字）</label><textarea id="iMsg" maxlength="60">${esc(S.text.msg)}</textarea>
+ <label class="f" for="iSign">署名</label><input type="text" id="iSign" maxlength="14" value="${esc(S.text.sign)}">
+ <label class="f">字體</label><div class="row" role="group" aria-label="字體">${FONTS.map(([k,n])=>`<button class="chip f-${k}" data-font="${k}" aria-pressed="${S.font===k}">${n}</button>`).join('')}</div>
+ <label class="f">文字顏色</label><div class="row" role="group" aria-label="文字顏色"><button class="chip" data-ink="" aria-pressed="${!S.ink}">模板預設</button>${INKS.map(c=>`<button class="sw" data-ink="${c}" style="background:${c}" aria-label="顏色 ${c}" aria-pressed="${S.ink===c}"></button>`).join('')}</div>
+ <h3>照片</h3>
+ <div class="row"><button class="btn blue" id="bUp">上傳照片</button><input type="file" id="iFile" accept="image/*" hidden><button class="btn" id="bSample">使用範例照片</button>${ph?'<button class="btn" id="bRmPh">移除照片</button>':''}</div>
+ <p style="font-size:13px;color:#5c5240;margin:8px 0 0">照片會以郵票框呈現，建議使用清晰的直式照片；上傳新照片會取代原本的照片。</p>
+ <h3>插畫貼紙</h3><p style="font-size:13px;color:#5c5240;margin:-4px 0 10px">點一下加入卡片；選取物件後也可以用鍵盤方向鍵微調位置。</p>
+ <div class="stks">${STK.map(s=>`<button data-stk="${s.id}" aria-label="加入貼紙">${sticker(s.id)}</button>`).join('')}</div>
+ ${sel?`<div class="selbox"><b>已選取：${sel.type==='text'?{title:'標題',msg:'內文',sign:'署名'}[sel.k]:sel.type==='stk'?'貼紙':'照片'}</b>
+  <div class="row"><label for="rS">大小</label><input type="range" id="rS" min="0.4" max="2.2" step="0.05" value="${sel.s||1}"></div>
+  <div class="row"><label for="rR">旋轉</label><input type="range" id="rR" min="-30" max="30" step="1" value="${sel.r||0}"></div>
+  ${sel.type!=='text'?'<button class="btn" id="bDel">刪除這個物件</button>':''}</div>`:''}
+ <div class="row" style="margin-top:14px"><button class="btn" id="bReset">還原模板文字位置</button></div>`};
+const tex=id=>`<div class="tex"><div class="paper pp-${id}"></div></div>`;
+P_[2]=()=>{const p=price();return`<h2>紙材與成品預覽</h2><p class="lead">選擇尺寸、紙材和印刷效果，左側會即時預覽。可切換「背面」查看寄件面。</p>
+ <h3>尺寸</h3><div class="opts">${SIZES.map(x=>`<button class="opt" data-size="${x.id}" aria-pressed="${S.size===x.id}"><b>${x.name}</b><small>${x.d}</small><em>NT$${x.p}</em></button>`).join('')}</div>
+ <h3>紙材</h3><div class="opts">${PAPERS.map(x=>`<button class="opt" data-paper="${x.id}" aria-pressed="${S.paper===x.id}">${tex(x.id)}<b>${x.name}</b><small>${x.d}</small><em>${x.p?'+NT$'+x.p:'不加價'}</em></button>`).join('')}</div>
+ <h3>印刷效果</h3><div class="opts">${FX.map(x=>`<button class="opt" data-fx="${x.id}" aria-pressed="${S.fx===x.id}"><b>${x.name}</b><small>${x.d}</small><em>${x.p?'+NT$'+x.p:'不加價'}</em></button>`).join('')}</div>
+ <h3>數量</h3><div class="row"><div class="qty"><button id="qM" aria-label="減少">−</button><output id="qV">${S.qty}</output><button id="qP" aria-label="增加">＋</button></div><span style="font-size:14px;color:#5c5240">10 張以上享社團／團體九折</span></div>
+ <div class="sum"><div><span>單價</span><span>NT$${p.u}</span></div><div><span>小計（${S.qty} 張）</span><span>NT$${p.u*S.qty}</span></div>${S.qty>=10?`<div><span>團體九折</span><span>−NT$${Math.round(p.u*S.qty*.1)}</span></div>`:''}</div>`};
+const dayList=()=>{const out=[],wk='日一二三四五六';const d=new Date(),o=d.getHours()>=17?2:1;for(let i=o;i<o+5;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);out.push(`${x.getMonth()+1}/${x.getDate()}（${wk[x.getDay()]}）`)}return out};
+const SLOTS=['12:00–14:00','14:00–17:00','17:00–20:00'];
+const wayIcon={pickup:`<svg viewBox="0 0 60 60"><rect x="8" y="22" width="44" height="30" fill="${W}" stroke="${K}" stroke-width="3"/><path d="M4 22 12 8h36l8 14z" fill="${R}" stroke="${K}" stroke-width="3"/><rect x="24" y="34" width="12" height="18" fill="${B}"/></svg>`,mail:`<svg viewBox="0 0 60 60"><g transform="translate(30 30)">${envelope(0,0,.4)}</g></svg>`,swap:`<svg viewBox="0 0 60 60">${heart(20,22,.55,R)}${heart(40,34,.55,B)}<path d="M10 46q20 10 40-4" stroke="${K}" stroke-width="3" fill="none"/><path d="M44 38l6 4-6 5" stroke="${K}" stroke-width="3" fill="none"/></svg>`};
+P_[3]=()=>{const days=dayList();let d='';
+ if(S.way==='pickup')d=`<h3>到店自取</h3><p style="margin:0">普雷印圖文輸出｜新竹市東區食品路 530 號</p>
+  <label class="f">取件日期</label><div class="row" role="group" aria-label="取件日期">${days.map((x,i)=>`<button class="chip" data-pd="${i}" aria-pressed="${S.pick.d===i}">${x}</button>`).join('')}</div>
+  <label class="f">取件時段</label><div class="row" role="group" aria-label="取件時段">${SLOTS.map((x,i)=>`<button class="chip" data-pt="${i}" aria-pressed="${S.pick.t===i}">${x}</button>`).join('')}</div>
+  <div class="note"><svg viewBox="0 0 60 60">${STK[9].svg}</svg><span>店家每天集中印製一次：當天 17:00 前付款，隔天即可取件；17:00 後付款則為後天。取件時出示訂單 QR code 即可，不需排隊說明需求。</span></div>`;
+ if(S.way==='mail')d=`<h3>寄送資訊</h3>
+  <label class="f" for="mName">收件人姓名</label><input type="text" id="mName" value="${esc(S.mail.name)}" maxlength="14" autocomplete="name">
+  <label class="f" for="mAddr">收件地址</label><input type="text" id="mAddr" value="${esc(S.mail.addr)}" maxlength="60" autocomplete="street-address">
+  <label class="chk"><input type="checkbox" id="mAnon" ${S.mail.anon?'checked':''}>匿名寄出（卡片背面不顯示寄件人）</label>
+  <div class="note"><svg viewBox="0 0 60 60">${STK[10].svg}</svg><span>運費 NT$30 含信封與郵資，印製完成後由店家以平信寄出，約 2–3 個工作天送達。${S.qty>1?`共 ${S.qty} 張卡片會一起寄到這個地址。`:''}</span></div>`;
+ if(S.way==='swap')d=`<h3>心意交換</h3><p style="margin:0 0 6px">寄出一張卡片給同一活動的陌生參與者，你也會收到一張來自別人的卡片。</p>
+  <label class="f" for="eMail">學校信箱（驗證參加資格，不會提供給對方）</label><input type="text" id="eMail" inputmode="email" autocomplete="email" placeholder="例如 s110000000@xxx.edu.tw" value="${esc(S.swap.mail)}">
+  <label class="f" for="eSel">參加的交換活動</label><select id="eSel">${EVENTS.map((x,i)=>`<option value="${i}" ${S.swap.ev===i?'selected':''}>${x}</option>`).join('')}</select>
+  <h3>安全機制</h3><ul class="rules">
+   <li><b>1</b><span>只在合作社團或活動內交換，參與者需以校園信箱報名。</span></li>
+   <li><b>2</b><span>全程匿名，雙方不會看到彼此的姓名、地址或聯絡方式。</span></li>
+   <li><b>3</b><span>印製前由店家審核內容，不當內容會退回並全額退款。</span></li>
+   <li><b>4</b><span>收到的卡片若有問題可一鍵檢舉，平台會停止該帳號參與。</span></li>
+   <li><b>5</b><span>每人每場活動限寄一張，收到的卡片統一在活動攤位或普雷印領取。</span></li></ul>
+  ${S.qty>1?'<p style="font-size:14px;color:#5c5240;margin:0">心意交換每人每場限寄一張，數量會以 1 張計算。</p>':''}
+  <label class="chk"><input type="checkbox" id="eAgree" ${S.swap.agree?'checked':''}>我已閱讀並同意心意交換規則，卡片內容不含個人聯絡資訊。</label>`;
+ return`<h2>取件與寄送方式</h2><p class="lead">選擇卡片印好之後要怎麼交到對方手上。</p>
+ <div class="ways">${WAYS.map(x=>`<button class="opt" data-way="${x.id}" aria-pressed="${S.way===x.id}">${wayIcon[x.id]}<b>${x.name}</b><small>${x.d}</small><em>${x.p?'+NT$'+x.p:'免運費'}</em></button>`).join('')}</div>${d}`};
+P_[4]=()=>{const p=price(),t=tplOf(),days=dayList();
+ const how=S.way==='pickup'?`到店自取・${days[S.pick.d]} ${SLOTS[S.pick.t]}`:S.way==='mail'?`寄給 ${esc(S.mail.name)}${S.mail.anon?'（匿名）':''}`:`心意交換・${EVENTS[S.swap.ev]}`;
+ const rows=[['模板',`${t.name}（${TH.find(x=>x.id===t.th).name}）`],['尺寸',SIZES.find(x=>x.id===S.size).name],['紙材',PAPERS.find(x=>x.id===S.paper).name],['印刷效果',FX.find(x=>x.id===S.fx).name],['數量',`${p.q} 張`],['取件方式',how]];
+ return`<h2>確認訂單與付款</h2><p class="lead">採預先付款，店家收到款項後才排入集中印製，避免做好卻沒人取件。</p>
+ <div class="sum" style="margin-top:0;border-top:0;padding-top:0">${rows.map(([a,b])=>`<div><span style="color:#5c5240">${a}</span><span style="text-align:right">${b}</span></div>`).join('')}</div>
+ <div class="sum"><div><span>卡片 NT$${p.u} × ${p.q}</span><span>NT$${p.sub}</span></div>${p.disc?`<div><span>團體九折</span><span>−NT$${p.disc}</span></div>`:''}<div><span>${WAYS.find(x=>x.id===S.way).name}</span><span>${p.ship?'NT$'+p.ship:'免費'}</span></div><div class="tot"><span>應付金額</span><span>NT$${p.tot}</span></div></div>
+ <h3>訂購人資訊</h3><div class="row" style="align-items:flex-start"><div style="flex:1 1 180px"><label class="f" for="bName">姓名</label><input type="text" id="bName" maxlength="14" autocomplete="name" value="${esc(S.buyer.name)}"></div><div style="flex:1 1 180px"><label class="f" for="bPhone">手機（接收印製與取件通知）</label><input type="text" id="bPhone" inputmode="tel" autocomplete="tel" maxlength="10" placeholder="09xxxxxxxx" value="${esc(S.buyer.phone)}"></div></div>
+ <h3>付款方式</h3><div class="pays">${PAYS.map(x=>`<button class="opt" data-pay="${x.id}" aria-pressed="${S.pay===x.id}"><b>${x.name}</b></button>`).join('')}</div>
+ ${S.way==='swap'?'<p style="font-size:14px;color:#5c5240;margin:12px 0 0">心意交換的卡片需經店家審核，若未通過將全額退款。</p>':''}`};
+const qr=seed=>{const r=rnd(seed),n=21;let s='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);if(f)continue;if(r()>.52)s+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+ const fin=(a,b)=>`<rect x="${a}" y="${b}" width="7" height="7"/><rect x="${a+1}" y="${b+1}" width="5" height="5" fill="#fff"/><rect x="${a+2}" y="${b+2}" width="3" height="3"/>`;
+ return`<svg viewBox="0 0 21 21" shape-rendering="crispEdges" aria-label="取件 QR code"><g fill="${K}">${s}${fin(0,0)}${fin(14,0)}${fin(0,14)}</g></svg>`};
+const doneHTML=()=>{const d=S.done,live=MY[d.no];if(live)return okHTML(live);const steps=S.way==='swap'?[['付款完成','已收到款項',1],['內容審核','店家確認卡片內容',0],['集中印製','活動前統一印製',0],['交換寄出','你也會收到一張卡片',0]]:S.way==='mail'?[['付款完成','已收到款項',1],['排入印製','明天集中印製',0],['已寄出','以平信寄給收件人',0],['送達','約 2–3 個工作天',0]]:[['付款完成','已收到款項',1],['排入印製','明天集中印製',0],['可取件','會傳送通知給你',0],['已取件','出示 QR code 取件',0]];
+ return`<div class="ok"><div class="okstamp">PAID</div><h2>訂單已成立</h2><p class="lead">付款金額 NT$${d.tot}・${esc(d.pay)}<br>進度通知會以簡訊傳送至 ${esc(S.buyer.phone)}</p>
+ <div class="ticket">${qr(d.seed)}<div><small>訂單編號</small><br><b>${d.no}</b><p style="margin:6px 0 0;font-size:14px">${S.way==='pickup'?'取件時出示此 QR code':'可用訂單編號查詢進度'}</p></div></div>
+ <ul class="tl">${steps.map(([a,b,on],i)=>`<li class="${on?'on':''}"><i>${on?'✓':i+1}</i><span><b>${a}</b><small>${b}</small></span></li>`).join('')}</ul>
+ <div class="row" style="justify-content:center"><button class="btn pri" id="bAgain">再做一張卡片</button></div></div>`};
+
+/* ---------- validation ---------- */
+const valid=()=>{
+ if(S.step===3){if(S.way==='mail'&&(!S.mail.name.trim()||!S.mail.addr.trim()))return'請填寫收件人姓名與地址。';if(S.way==='swap'&&!/^[^@\s]+@[^@\s]+\.edu\.tw$/i.test(S.swap.mail.trim()))return'請輸入學校信箱（以 .edu.tw 結尾）。';if(S.way==='swap'&&!S.swap.agree)return'請先勾選同意心意交換規則。'}
+ if(S.step===4&&!S.buyer.name.trim())return'請填寫訂購人姓名。';if(S.step===4&&!/^09\d{8}$/.test(S.buyer.phone.trim()))return'請輸入 09 開頭的 10 碼手機號碼。';if(S.step===4&&!S.pay)return'請選擇付款方式。';
+ return'';
+};
+
+/* ---------- render ---------- */
+function render(){
+ $('#steps').innerHTML=STEPS.map((n,i)=>`<button role="listitem" data-step="${i}" ${S.step===i&&!S.done?'aria-current="step"':''} class="${i<S.step||S.done?'done':''}"><i>${i<S.step||S.done?'✓':i+1}</i><span>${n}</span></button>`).join('');
+ const pn=$('#panel');
+ if(S.done){pn.innerHTML=doneHTML()}else{
+  const last=S.step===4;
+  pn.innerHTML=P_[S.step]()+(S.err?`<p class="err" role="alert">${S.err}</p>`:'')+`<div class="navs">${S.step?'<button class="btn" id="bPrev">← 上一步</button>':'<span></span>'}<button class="btn ${last?'pri':'blue'}" id="bNext">${last?`確認付款 NT$${price().tot}`:'下一步 →'}</button></div>`;
+ }
+ $('#stageTitle').textContent=S.done?'你的卡片':['挑一款喜歡的模板','編輯中','成品預覽','寄件面預覽','最後確認'][S.step];
+ drawCard();
+}
+const go=i=>{S.err='';S.step=i;if(i===3)S.side='back';else if(i<3)S.side='front';S.sel=null;render();if(innerWidth<860)$('#steps').scrollIntoView({behavior:'smooth',block:'start'})};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.step!==undefined){if(S.done)return;const i=+d.step;if(i>S.step){for(let s=S.step;s<i;s++){const old=S.step;S.step=s;const v=valid();S.step=old;if(v){S.err=v;S.step=s;render();return}}}go(i);return}
+ if(d.th){S.th=d.th;const first=T.find(t=>t.th===d.th);S.tpl=first.id;const def=TH.find(x=>x.id===d.th).text,oldDef=Object.values(TH).map(x=>x.text);for(const k of['title','msg','sign'])if(oldDef.some(o=>o[k]===S.text[k]))S.text[k]=def[k];relayout();render();return}
+ if(d.tpl){S.tpl=d.tpl;relayout();render();return}
+ if(d.font){S.font=d.font;render();return}
+ if(d.ink!==undefined){S.ink=d.ink||null;render();return}
+ if(d.stk){const it={id:'n'+(nid++),type:'stk',ref:d.stk,x:30+Math.random()*40,y:30+Math.random()*40,s:1,r:0};S.items.push(it);S.sel=it.id;S.side='front';render();return}
+ if(d.size){S.size=d.size;render();return}
+ if(d.paper){S.paper=d.paper;render();return}
+ if(d.fx){S.fx=d.fx;S.side='front';render();return}
+ if(d.way){S.way=d.way;S.err='';render();return}
+ if(d.pd){S.pick.d=+d.pd;render();return}
+ if(d.pt){S.pick.t=+d.pt;render();return}
+ if(d.pay){S.pay=d.pay;S.err='';render();return}
+ switch(b.id){
+  case'sFront':S.side='front';drawCard();break;
+  case'sBack':S.side='back';S.sel=null;drawCard();break;
+  case'bPrev':go(S.step-1);break;
+  case'bNext':{const v=valid();if(v){S.err=v;render();break}
+   if(S.step<4)go(S.step+1);
+   else submit(b);break}
+  case'qM':S.qty=Math.max(1,S.qty-1);render();break;
+  case'qP':S.qty=Math.min(50,S.qty+1);render();break;
+  case'bUp':$('#iFile').click();break;
+  case'bSample':addPhoto(samplePhoto());break;
+  case'bRmPh':S.items=S.items.filter(i=>i.type!=='photo');S.sel=null;render();break;
+  case'bReset':relayout();render();break;
+  case'bDel':S.items=S.items.filter(i=>i.id!==S.sel);S.sel=null;render();break;
+  case'bAgain':S=fresh();S.items=textItems();render();$('#app').scrollIntoView({behavior:'smooth'});break;
+ }
+});
+function relayout(){const ti=textItems();S.items=S.items.filter(i=>i.type!=='text').concat(ti);S.items.sort((a,b)=>(a.type==='text')-(b.type==='text'));S.sel=null;S.side='front'}
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='iTitle'||t.id==='iMsg'||t.id==='iSign'){S.text[{iTitle:'title',iMsg:'msg',iSign:'sign'}[t.id]]=t.value;drawCard();return}
+ if(t.id==='rS'||t.id==='rR'){const it=S.items.find(i=>i.id===S.sel);if(it){it[t.id==='rS'?'s':'r']=+t.value;drawCard()}return}
+ if(t.id==='mName'){S.mail.name=t.value;drawCard();return}
+ if(t.id==='mAddr'){S.mail.addr=t.value;drawCard();return}
+ if(t.id==='eMail'){S.swap.mail=t.value;return}
+ if(t.id==='bName'){S.buyer.name=t.value;return}
+ if(t.id==='bPhone'){S.buyer.phone=t.value;return}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='iFile'&&t.files[0]){const fr=new FileReader();fr.onload=()=>shrink(fr.result).then(addPhoto);fr.readAsDataURL(t.files[0]);t.value=''}
+ if(t.id==='mAnon'){S.mail.anon=t.checked;drawCard()}
+ if(t.id==='eSel'){S.swap.ev=+t.value;drawCard()}
+ if(t.id==='eAgree'){S.swap.agree=t.checked;S.err='';render()}
+});
+function shrink(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const m=520,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.74))};im.onerror=()=>res(src);im.src=src})}
+function addPhoto(src){const old=S.items.find(i=>i.type==='photo');if(old){old.src=src;S.sel=old.id}else{const it={id:'n'+(nid++),type:'photo',src,x:17,y:64,s:.75,r:-6};S.items.unshift(it);S.sel=it.id}S.side='front';render()}
+function samplePhoto(){const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250"><rect width="200" height="250" fill="#8fb4e6"/><circle cx="150" cy="60" r="26" fill="#ffd36b"/><path d="M0 170 60 110 110 160 150 120 200 165V250H0Z" fill="#1957A7"/><path d="M0 200 70 160 130 205 200 180V250H0Z" fill="#2d6e3e"/><circle cx="70" cy="196" r="15" fill="#F43D2D"/><rect x="64" y="208" width="12" height="26" fill="#171B19"/><circle cx="100" cy="200" r="13" fill="#F5EAD0"/><rect x="95" y="210" width="10" height="24" fill="#171B19"/></svg>`;return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+document.addEventListener('keydown',e=>{if(!S.sel||S.side!=='front'||S.done||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;const it=S.items.find(i=>i.id===S.sel);if(!it)return;e.preventDefault();it.x=Math.max(2,Math.min(98,it.x+d[0]));it.y=Math.max(2,Math.min(98,it.y+d[1]));drawCard()});
+
+/* ---------- orders: shared storage ---------- */
+const FLOW={
+ pickup:[['new','已付款','排入下一批集中印製'],['printing','印製中','店家集中印製中'],['ready','可取件','請在預約時段到店出示 QR code'],['done','已取件','謝謝你的訂購']],
+ mail:[['new','已付款','排入下一批集中印製'],['printing','印製中','店家集中印製中'],['ready','已寄出','以平信寄出，約 2–3 個工作天送達'],['done','已送達','謝謝你的訂購']],
+ swap:[['new','已付款','等待店家審核卡片內容'],['approved','審核通過','活動前統一印製'],['printing','印製中','店家集中印製中'],['ready','已交換寄出','你也會收到一張別人的卡片'],['done','完成','謝謝你參加心意交換']]};
+const stName=o=>o.status==='rejected'?'未通過審核・已退款':o.way==='swap'&&o.status==='new'?'待審核':(FLOW[o.way].find(f=>f[0]===o.status)||['','處理中'])[1];
+let TRIED=false,MY={},ALL=[],DB=null,UID=null,EDIT=false,myLoaded=false,allLoaded=false,storeNote='',storeFilter='all',submitting=false;
+const fmt=ts=>{const d=new Date(ts);return`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+const genNo=()=>{const d=new Date(),r=Math.floor(Math.random()*9000)+1000;return`HX${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${r}`};
+const design=o=>({tpl:o.tpl,size:o.size,ink:o.ink,font:o.font,text:o.text,items:o.items,fx:o.fx,paper:o.paper});
+const cardOf=(o,side)=>cardHTML({...o.design,way:o.way,mail:o.mail||{name:'',addr:'',anon:false},swap:o.swap||{ev:0},side});
+const howTxt=o=>o.way==='pickup'?`到店自取・${esc(o.pick)}`:o.way==='mail'?`寄給 ${esc(o.mail.name)}${o.mail.anon?'（匿名）':''}・${esc(o.mail.addr)}`:`心意交換・${esc(EVENTS[o.swap.ev]||'')}`;
+const tlHTML=o=>{const f=FLOW[o.way]||FLOW.pickup,ix=f.findIndex(x=>x[0]===o.status);
+ if(o.status==='rejected')return`<p class="err">這張卡片未通過審核，款項已全額退回。</p>`;
+ return`<ul class="tl">${f.map(([k,a,b],i)=>`<li class="${i<=ix?'on':''}"><i>${i<=ix?'✓':i+1}</i><span><b>${a}</b><small>${b}</small></span></li>`).join('')}</ul>`};
+function okHTML(o){return`<div class="ok"><div class="okstamp">PAID</div><h2>訂單已成立</h2><p class="lead">付款金額 NT$${o.tot}・${esc(o.pay)}<br>進度通知會以簡訊傳送至 ${esc(o.buyer.phone)}</p>
+ <div class="ticket">${qr(o.seed)}<div><small>訂單編號</small><br><b>${esc(o.no)}</b><p style="margin:6px 0 0;font-size:14px">${o.way==='pickup'?'取件時出示此 QR code':'可在「我的訂單」查看進度'}</p></div></div>
+ ${tlHTML(o)}<div class="row" style="justify-content:center"><a class="btn" href="#orders" style="text-decoration:none;color:inherit">查看我的訂單</a><button class="btn pri" id="bAgain">再做一張卡片</button></div></div>`}
+
+async function submit(btn){
+ if(submitting)return;
+ if(!DB||!UID){S.err='目前無法送出訂單：請先登入，並確認你有這個頁面的下單權限。';render();return}
+ submitting=true;btn.disabled=true;btn.textContent='送出中…';
+ const p=price(),days=dayList(),no=genNo();
+ const o={no,ts:Date.now(),status:'new',buyer:{name:S.buyer.name.trim(),phone:S.buyer.phone.trim()},way:S.way,
+  pick:S.way==='pickup'?`${days[S.pick.d]} ${SLOTS[S.pick.t]}`:'',mail:S.way==='mail'?{...S.mail}:null,swap:S.way==='swap'?{ev:S.swap.ev,mail:S.swap.mail.trim()}:null,
+  design:design(S),qty:p.q,unit:p.u,disc:p.disc,ship:p.ship,tot:p.tot,pay:PAYS.find(x=>x.id===S.pay).name,seed:Math.floor(Math.random()*1e6)};
+ if(JSON.stringify(o).length>200000){submitting=false;S.err='照片檔案太大，請換一張較小的照片再送出。';render();return}
+ try{const ref=DB.doc('orders/'+UID),snap=await ref.get();
+  if(snap.exists)await ref.update({o:{[no]:o}});else await ref.set({o:{[no]:o}});
+  MY[no]=o;S.done={no,tot:o.tot,pay:o.pay,seed:o.seed};S.side='front';S.sel=null;submitting=false;render();$('#app').scrollIntoView({behavior:'smooth'})}
+ catch(e){submitting=false;S.err=e&&e.code==='quota_exceeded'?'訂單空間已滿，請聯絡店家。':'訂單送出失敗，請確認網路連線後再試一次。';render()}
+}
+
+/* ---------- my orders view ---------- */
+function ordersHTML(){
+ const list=Object.values(MY).sort((a,b)=>b.ts-a.ts);
+ let body;
+ if(!TRIED)body=`<div class="empty"><p>正在讀取你的訂單…</p></div>`;
+ else if(!DB)body=`<div class="empty"><h2>登入後即可查看訂單</h2><p>你的訂單會保存在帳號裡，換裝置也看得到。</p></div>`;
+ else if(!myLoaded)body=`<div class="empty"><p>${storeNote||'正在讀取你的訂單…'}</p></div>`;
+ else if(!list.length)body=`<div class="empty"><h2>還沒有訂單</h2><p>做好第一張卡片後，進度會顯示在這裡。</p><a class="btn pri" href="#" style="text-decoration:none">開始製作卡片</a></div>`;
+ else body=`<div class="olist">${list.map(o=>`<article class="ord"><div class="thumbs">${cardOf(o,'front')}</div><div>
+  <div class="ohead"><b>${esc(o.no)}</b><span class="badge2 ${o.status==='rejected'?'rejected':o.status==='done'?'done':''}">${stName(o)}</span><span>${fmt(o.ts)} 下單</span></div>
+  <dl class="kv"><dt>取件方式</dt><dd>${howTxt(o)}</dd><dt>規格</dt><dd>${specTxt(o)}</dd><dt>金額</dt><dd>NT$${o.tot}・${esc(o.pay)}</dd></dl>
+  ${tlHTML(o)}${o.way==='pickup'&&o.status==='ready'?`<div class="ticket" style="max-width:360px">${qr(o.seed)}<div><small>取件 QR code</small><br><b>${esc(o.no)}</b></div></div>`:''}</div></article>`).join('')}</div>`;
+ return`<h1>我的訂單</h1><p class="lead">店家更新進度後，這裡會即時顯示。</p>${body}`;
+}
+const specTxt=o=>{const d=o.design,t=T.find(x=>x.id===d.tpl)||T[0];return`${esc(t.name)}・${SIZES.find(x=>x.id===d.size)?.name||''}・${PAPERS.find(x=>x.id===d.paper)?.name||''}・${FX.find(x=>x.id===d.fx)?.name||''}・${o.qty} 張`};
+
+/* ---------- store dashboard ---------- */
+const ACT={new:{pickup:['printing','開始印製'],mail:['printing','開始印製'],swap:['approved','審核通過']},approved:{swap:['printing','開始印製']},printing:{pickup:['ready','通知可取件'],mail:['ready','標記已寄出'],swap:['ready','標記已交換寄出']},ready:{pickup:['done','確認已取件'],mail:['done','標記已送達'],swap:['done','完成']}};
+const FILTERS=[['all','全部'],['todo','待處理'],['review','交換待審核'],['printing','印製中'],['ready','可取件／已寄出'],['done','已完成']];
+const inF=(o,f)=>f==='all'||(f==='todo'&&((o.status==='new'&&o.way!=='swap')||o.status==='approved'))||(f==='review'&&o.status==='new'&&o.way==='swap')||(f!=='todo'&&f!=='review'&&o.status===f)||(f==='done'&&o.status==='rejected');
+const batchList=()=>ALL.filter(o=>(o.status==='new'&&o.way!=='swap')||o.status==='approved');
+function storeHTML(){
+ if(!EDIT)return`<h1>店家後台</h1><div class="empty"><h2>這個頁面只開放給店家</h2><p>請使用店家帳號登入。</p></div>`;
+ if(!allLoaded)return`<h1>店家後台</h1><div class="empty"><p>${storeNote||'正在讀取訂單…'}</p></div>`;
+ const cnt=f=>ALL.filter(o=>inF(o,f)).length,b=batchList(),agg={};
+ b.forEach(o=>{const d=o.design,k=`${SIZES.find(x=>x.id===d.size)?.name}・${PAPERS.find(x=>x.id===d.paper)?.name}・${FX.find(x=>x.id===d.fx)?.name}`;agg[k]=(agg[k]||0)+o.qty});
+ const list=ALL.filter(o=>inF(o,storeFilter)).sort((a,b)=>b.ts-a.ts);
+ return`<h1>店家後台</h1><p class="lead">訂單皆已預先付款。審核交換卡片、集中印製、更新進度，顧客端會即時看到。</p><p class="msgline">訂單資料儲存在這台裝置的瀏覽器中。<button class="btn" id="bClear" style="min-height:36px;padding:4px 12px;margin-left:8px">清除所有訂單</button></p>
+ <div class="stats"><div><b>${cnt('todo')}</b><span>待印製訂單</span></div><div><b>${cnt('review')}</b><span>交換卡片待審核</span></div><div><b>${cnt('printing')}</b><span>印製中</span></div><div><b>${cnt('ready')}</b><span>可取件／已寄出</span></div></div>
+ <section class="batch"><h2>下一批集中印製</h2>${b.length?`<p style="margin:0">共 ${b.length} 筆訂單、${b.reduce((s,o)=>s+o.qty,0)} 張卡片，依規格分組：</p><ul>${Object.entries(agg).map(([k,v])=>`<li>${esc(k)}：${v} 張</li>`).join('')}</ul><button class="btn" id="bBatch">整批標記為印製中</button>`:'<p style="margin:0">目前沒有待印製的訂單。</p>'}</section>
+ <div class="tabs" role="group" aria-label="篩選訂單" style="margin-top:20px">${FILTERS.map(([k,n])=>`<button data-sf="${k}" aria-pressed="${storeFilter===k}">${n}（${cnt(k)}）</button>`).join('')}</div>
+ ${storeNote?`<p class="err">${esc(storeNote)}</p>`:''}
+ ${list.length?`<div class="olist" style="margin-top:4px">${list.map(o=>{const a=(ACT[o.status]||{})[o.way];return`<article class="ord"><div class="thumbs">${cardOf(o,'front')}${cardOf(o,'back')}</div><div>
+  <div class="ohead"><b>${esc(o.no)}</b><span class="badge2 ${o.status==='new'?'new':o.status==='rejected'?'rejected':o.status==='done'?'done':''}">${stName(o)}</span><span>${fmt(o.ts)} 下單</span></div>
+  <dl class="kv"><dt>訂購人</dt><dd>${esc(o.buyer.name)}・${esc(o.buyer.phone)}</dd><dt>取件方式</dt><dd>${howTxt(o)}</dd>${o.way==='swap'?`<dt>學校信箱</dt><dd>${esc(o.swap.mail)}</dd>`:''}<dt>規格</dt><dd>${specTxt(o)}</dd><dt>卡片文字</dt><dd>${esc(o.design.text.title)}／${esc(o.design.text.msg)}／${esc(o.design.text.sign)}</dd><dt>金額</dt><dd>NT$${o.tot}・${esc(o.pay)}</dd></dl>
+  <div class="row">${a?`<button class="btn blue" data-adv="${esc(o.uid)}|${esc(o.no)}|${a[0]}">${a[1]}</button>`:''}${o.status==='new'&&o.way==='swap'?`<button class="btn" data-adv="${esc(o.uid)}|${esc(o.no)}|rejected">退回並退款</button>`:''}</div></div></article>`}).join('')}</div>`:'<div class="empty"><p>這個分類目前沒有訂單。</p></div>'}`;
+}
+async function setStatus(uid,no,st){try{await DB.doc('orders/'+uid).update({o:{[no]:{status:st}}});storeNote=''}catch(e){storeNote='更新失敗，請稍後再試。'}renderView()}
+
+/* ---------- views ---------- */
+let VIEW='make';
+function renderView(){
+ VIEW=location.hash==='#orders'?'orders':location.hash==='#store'?'store':'make';
+ const mk=VIEW==='make';
+ $('#app').hidden=!mk;$('#top').hidden=!mk;document.querySelectorAll('.air')[0].hidden=!mk;
+ $('#vOrders').hidden=VIEW!=='orders';$('#vStore').hidden=VIEW!=='store';
+ if(VIEW==='orders')$('#vOrders').innerHTML=ordersHTML();
+ if(VIEW==='store')$('#vStore').innerHTML=storeHTML();
+ $('#navMake').toggleAttribute('aria-current',false);
+ [['#navMake','make'],['#navOrders','orders'],['#navStore','store']].forEach(([s,v])=>{v===VIEW?$(s).setAttribute('aria-current','page'):$(s).removeAttribute('aria-current')});
+ $('#navOrders').textContent=Object.keys(MY).length?`我的訂單（${Object.keys(MY).length}）`:'我的訂單';
+ if(mk&&S.done)render();
+}
+addEventListener('hashchange',()=>{renderView();scrollTo(0,0)});
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.sf){storeFilter=b.dataset.sf;renderView();return}
+ if(b.dataset.adv){const[u,n,st]=b.dataset.adv.split('|');b.disabled=true;await setStatus(u,n,st);return}
+ if(b.id==='bClear'){if(b.dataset.ok){window.__h2pClear&&window.__h2pClear();return}b.dataset.ok='1';b.textContent='再按一次確認清除';return}
+ if(b.id==='bBatch'){b.disabled=true;for(const o of batchList()){try{await DB.doc('orders/'+o.uid).update({o:{[o.no]:{status:'printing'}}})}catch(_){storeNote='部分訂單更新失敗，請再試一次。'}}renderView()}
+});
+const ST=['new','approved','printing','ready','done','rejected'],num=(v,d)=>Number.isFinite(+v)?+v:d,str=v=>typeof v==='string'?v:'';
+const one=x=>{if(!x||typeof x!=='object'||!FLOW[x.way])return null;const d=x.design||{};
+ const pick=(v,list,def)=>list.includes(v)?v:def;
+ const items=(Array.isArray(d.items)?d.items:[]).slice(0,40).map((it,i)=>{const b={id:'i'+i,x:num(it.x,50),y:num(it.y,50),s:num(it.s,1),r:num(it.r,0)};
+  if(it.type==='text'&&['title','msg','sign'].includes(it.k))return{...b,type:'text',k:it.k};
+  if(it.type==='stk'&&STK.some(k=>k.id===it.ref))return{...b,type:'stk',ref:it.ref};
+  if(it.type==='photo'&&/^data:image\//.test(str(it.src)))return{...b,type:'photo',src:it.src};return null}).filter(Boolean);
+ const tx=d.text||{};
+ return{no:str(x.no).slice(0,20),ts:num(x.ts,0),status:pick(x.status,ST,'new'),way:x.way,buyer:{name:str(x.buyer?.name),phone:str(x.buyer?.phone)},pick:str(x.pick),
+  mail:{name:str(x.mail?.name),addr:str(x.mail?.addr),anon:!!x.mail?.anon},swap:{ev:pick(num(x.swap?.ev,0),[0,1,2],0),mail:str(x.swap?.mail)},
+  design:{tpl:pick(d.tpl,T.map(t=>t.id),'t1'),size:pick(d.size,['landscape','square','portrait'],'landscape'),ink:pick(d.ink,INKS,null),font:pick(d.font,['round','hand','serif'],'round'),
+   text:{title:str(tx.title),msg:str(tx.msg),sign:str(tx.sign)},items,fx:pick(d.fx,['none','gold','gloss'],'none'),paper:pick(d.paper,['wood','art','kraft','pearl'],'wood')},
+  qty:num(x.qty,1),unit:num(x.unit,0),disc:num(x.disc,0),ship:num(x.ship,0),tot:num(x.tot,0),pay:str(x.pay),seed:num(x.seed,1)}};
+const clean=d=>{const o=d&&d.o;return o&&typeof o==='object'?Object.values(o).map(one).filter(x=>x&&x.no):[]};
+(async()=>{
+ const cl=window.claude;if(!cl?.use){TRIED=true;renderView();return}
+ const [db,user]=await Promise.all([cl.use('db'),cl.use('user')]);
+ DB=db;TRIED=true;if(!db||!user){renderView();return}
+ UID=await user.id();EDIT=!!(await user.canEdit());
+ $('#navStore').hidden=!EDIT;
+ if(UID){let t=setTimeout(()=>{storeNote='暫時無法連線，資料可能不是最新的。';renderView()},10000);
+  db.doc('orders/'+UID).onSnapshot(snap=>{if(!snap.metadata?.fromCache){clearTimeout(t);storeNote=''}MY={};if(snap.exists)clean(snap.data()).forEach(o=>MY[o.no]={...o,uid:UID});myLoaded=true;renderView();if(S.done&&VIEW==='make')render()},err=>{clearTimeout(t);myLoaded=true;renderView()})}
+ if(!EDIT)allLoaded=true;
+ if(EDIT){let t2=setTimeout(()=>{storeNote='暫時無法連線，資料可能不是最新的。';renderView()},10000);
+  db.collection('orders').onSnapshot(qs=>{if(!qs.metadata?.fromCache)clearTimeout(t2);ALL=[];qs.docs.forEach(d=>clean(d.data()).forEach(o=>ALL.push({...o,uid:d.id})));allLoaded=true;renderView()},err=>{clearTimeout(t2);allLoaded=true;storeNote='無法讀取訂單。';renderView()})}
+ renderView();
+})();
+window.claude?.hot?.snapshot?.(()=>({S}));
+render();renderView();
+}
+</script>
+
+</body>
+</html>
